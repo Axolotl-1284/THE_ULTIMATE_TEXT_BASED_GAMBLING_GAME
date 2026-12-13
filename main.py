@@ -21,9 +21,11 @@ msg2 = "ready to gamble?"
 msg3 = "lets go gambling!!!"
 msg4 = "let the gambling begin!"
 msg5 = "0/10 doctors suggest gambling!"
+msg6 = "also try terraria!"
+msg7 = "99% of gamblers quit before they win big!!!"
 
 # messages is an array that contains msg and msg2
-messages = [msg, msg2, msg3, msg4, msg5]
+messages = [msg, msg2, msg3, msg4, msg5, msg6, msg7]
 
 # print(msg)
 
@@ -55,6 +57,8 @@ score = 0
 lastnumberused = 1
 
 lastnumberusedcount = 0
+
+doyouhaveastuffedanimal = 0
 
 load = input ("\nenter 'load' to load your save file: ")
 if load == "load":
@@ -107,7 +111,7 @@ if woahloadedgame == 0:
 #i dont really like that cutscene, the first part ends up having no meaning at all and it feels dumb with it having not impact /:
 
 
-print(messages[np.random.randint(0,5)])
+print(messages[np.random.randint(0,7)])
 
 print("remember to type 'help' for a totally usele-- i mean handy dandy useful list of commands :D")
 
@@ -123,7 +127,8 @@ shopitems = {
     "1": "artificial luck: get even more lucky with this natural product (5 points)",
     "2": "erase sadness :))): get rid of ONE unpleasant felony you have comitted (5 points)",
     "3": "interact with alien dog: do more than look at it",
-    "4": "leave: DONT PLEASE DONT I GET SO LONELYYYYY",
+    "4": "buy a fairly 'hand made' stuffed animal: gain the ability to sleep (5 points)",
+    "5": "leave: DONT PLEASE DONT I GET SO LONELYYYYY",
 }
 
 shopping = False
@@ -132,7 +137,7 @@ while True:
 
     if shopping == True:
         shopInput = input("type your number choice: ")
-        if shopInput == "4":
+        if shopInput == "5":
             print ("awwwwww please come back")
             print (f"\nyour score is {score}")
             shopping = False
@@ -155,6 +160,14 @@ while True:
                 print (Fore.RED + "you don't have enough points to buy that" + Style.RESET_ALL)
         elif shopInput == "3":
             print ("\nthe alien dog looks at you at you with pleading eyes. its " + Fore.GREEN + "green"  + Style.RESET_ALL + "\nyou pet it...\nsuprisingly it makes a dog noise\n")
+        elif shopInput == "4":
+            if doyouhaveastuffedanimal == 0:
+                print("you have obtained a stuffed animal :)\nim sure this will help you sleep!")
+                doyouhaveastuffedanimal += 1
+                score -= 5
+            else:
+                print("hey! dont get greedy!! one is enough >:(")
+
     else:
         userNumber = input("type a number 1-5 or a command: ")
 
@@ -167,12 +180,17 @@ while True:
                 print("\n" + Style.RESET_ALL)
 
             elif userNumber == "sleep":
-                print ("sleepy time begins... :)")
-                for i in range(3):
+                if doyouhaveastuffedanimal == 1:
+                    print ("sleepy time begins... :)")
+                    for i in range(3):
+                        time.sleep(1)
+                        print ("z",end='')
                     time.sleep(1)
-                    print ("z",end='')
-                time.sleep(1)
-                print ("\ngood morning... or night")
+                    print ("\ngood morning... or night")
+                    hour += 6
+
+                else:
+                    print("you cant sleep. something feels.. off")
 
 
             elif userNumber == "printm":
@@ -228,7 +246,7 @@ while True:
             else:
                 print(f"you lost!")
                 score -= 2
-                if luck >= 5:
+                if luck >= 6:
                     luck -= 1
         
             print(f"your score is {score}")
